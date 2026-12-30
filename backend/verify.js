@@ -1,7 +1,7 @@
 const { createRemoteJWKSet, jwtVerify } = require('jose');
 
-module.exports = function createVerifier({ teamDomain, audience }) {
-  const jwks = createRemoteJWKSet(new URL(`${teamDomain}/cdn-cgi/access/certs`));
+module.exports = function createVerifier({ teamDomain, audience, keys }) {
+  const jwks = keys || createRemoteJWKSet(new URL(`${teamDomain}/cdn-cgi/access/certs`));
   return async (token) => {
     const { payload } = await jwtVerify(token, jwks, {
       issuer: teamDomain,
